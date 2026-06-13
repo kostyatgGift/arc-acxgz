@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">₿</span>
+        <h1>Crypto Checker</h1>
+      </div>
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Поиск монеты..." oninput="filterCoins()">
+        </div>
+        <div class="refresh-info">
+          <span id="updateTime">обновление...</span>
+          <button onclick="fetchData()" class="refresh-btn" id="refreshBtn">⟳</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Рыночная капитализация</span>
+        <span class="stat-value" id="totalMcap">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Объём за 24ч</span>
+        <span class="stat-value" id="totalVolume">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Доминация BTC</span>
+        <span class="stat-value" id="btcDominance">—</span>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table id="cryptoTable">
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th class="col-name">Название</th>
+            <th class="col-price">Цена</th>
+            <th class="col-change">24ч %</th>
+            <th class="col-cap">Капитализация</th>
+            <th class="col-volume">Объём (24ч)</th>
+            <th class="col-supply">Цирк. предложение</th>
+          </tr>
+        </thead>
+        <tbody id="cryptoBody">
+          <tr><td colspan="7" class="loading">Загружаем данные...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
